@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Имя Шамиль — значение, происхождение, характер и интерактив</title>
+  <meta name="description" content="Интерактивный сайт про имя Шамиль: происхождение и значение имени, черты характера, калькулятор совместимости, генератор никнеймов и прокачка харизмы." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --card: #131724;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #23293d;
+    }
+    body.emerald {
+      --accent: #34d399;
+      --accent2: #059669;
+    }
+    body.crimson {
+      --accent: #fb7185;
+      --accent2: #e11d48;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 60px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .themes button {
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border); padding: 6px 12px;
+      border-radius: 999px; cursor: pointer; font-size: 13px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--card), #191f33);
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 8px; font-size: 32px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    h2 { margin: 0 0 12px; font-size: 19px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin-bottom: 16px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      background: #1b2134; color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--accent); color: #061018; border-color: var(--accent); }
+    .btn {
+      background: var(--accent); color: #061018; border: 0;
+      padding: 10px 16px; border-radius: 10px; font-weight: 700;
+      cursor: pointer; transition: transform .08s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    input {
+      flex: 1; min-width: 180px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0f1320; color: var(--text);
+    }
+    .bar-bg {
+      width: 100%; height: 14px; background: #0f1320;
+      border-radius: 999px; overflow: hidden; margin: 12px 0;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%; width: 35%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .2s;
+    }
+    .result {
+      margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: #0f1320; border: 1px solid var(--border); color: var(--text);
+    }
+    .seo-text { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <strong>SHAMIL.ID</strong>
+      <div class="themes">
+        <button onclick="setTheme('')">Неон</button>
+        <button onclick="setTheme('emerald')">Изумруд</button>
+        <button onclick="setTheme('crimson')">Рубин</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1>Имя Шамиль — значение, характер и интерактив</h1>
+      <p style="margin:0;color:var(--muted);">
+        Мужское имя с сильной энергетикой: происхождение, черты характера, генератор ников и проверка вайба.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Паспорт имени</h2>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(0, this)">Происхождение</button>
+        <button class="tab-btn" onclick="showTab(1, this)">Характер</button>
+        <button class="tab-btn" onclick="showTab(2, this)">Сильные стороны</button>
+      </div>
+      <div id="tabContent" class="result">
+        Имя Шамиль имеет арабские корни (от «шамиль» — всеобъемлющий, полный, цельный) и широко распространено на Кавказе, в Татарстане, Башкортостане и других регионах.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Прокачка харизмы Шамиля</h2>
+      <div>Уровень авторитета: <strong id="lvlText">35%</strong></div>
+      <div class="bar-bg"><div id="barFill" class="bar-fill"></div></div>
+      <button class="btn" onclick="boostAura()">+ Прокачать вайб</button>
+    </div>
+
+    <div class="card">
+      <h2>Генератор никнеймов</h2>
+      <div class="row">
+        <button class="btn" onclick="genNick()">Сгенерировать ник</button>
+      </div>
+      <div id="nickOut" class="result">Нажми кнопку, чтобы получить вариант ника</div>
+    </div>
+
+    <div class="card">
+      <h2>Проверка совместимости с именем Шамиль</h2>
+      <div class="row">
+        <input id="otherName" type="text" placeholder="Введи любое имя..." />
+        <button class="btn" onclick="calcCompat()">Проверить</button>
+      </div>
+      <div id="compatOut" class="result">Введи имя друга или подруги и нажми «Проверить»</div>
+    </div>
+
+    <div class="card seo-text">
+      <h2>Кратко об имени Шамиль</h2>
+      <p>
+        Значение имени Шамиль ассоциируется с лидерством, самостоятельностью и умением доводить начатое до конца. Обладатели этого имени часто ценят честность, практику и собственный путь, легко находят общий язык в компании и быстро адаптируются к новым задачам.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tabsData = [
+      "Имя Шамиль имеет арабские корни (от «шамиль» — всеобъемлющий, полный, цельный) и широко распространено на Кавказе, в Татарстане, Башкортостане и других регионах.",
+      "Шамиль обычно сочетает спокойную уверенность с упрямством: не любит пустых разговоров, предпочитает проверять всё на практике и держать слово.",
+      "Главные плюсы: быстрая реакция в сложных ситуациях, чувство юмора, верность своим людям и умение собирать вокруг себя команду."
+    ];
+
+    function setTheme(cls) {
+      document.body.className = cls;
+    }
+
+    function showTab(idx, btn) {
+      document.getElementById("tabContent").textContent = tabsData[idx];
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    let aura = 35;
+    function boostAura() {
+      aura = aura >= 100 ? 10 : aura + 15;
+      document.getElementById("lvlText").textContent = aura + "%";
+      document.getElementById("barFill").style.width = aura + "%";
+    }
+
+    const prefixes = ["Prime", "Shadow", "Real", "King", "Neo", "Zero", "Apex", "Turbo"];
+    const suffixes = ["_01", ".exe", "_pro", "X", "_official", "777", "_dev", "_top"];
+    function genNick() {
+      const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+      const s = suffixes[Math.floor(Math.random() * suffixes.length)];
+      document.getElementById("nickOut").textContent = `${p}Shamil${s}`;
+    }
+
+    function calcCompat() {
+      const raw = document.getElementById("otherName").value.trim();
+      if (!raw) return;
+      let sum = 0;
+      for (let i = 0; i < raw.length; i++) sum += raw.charCodeAt(i);
+      const pct = 55 + (sum % 45);
+      document.getElementById("compatOut").textContent =
+        `Совместимость «Шамиль + ${raw}»: ${pct}% — отличный коннект!`;
+    }
+  </script>
+</body>
+</html>
